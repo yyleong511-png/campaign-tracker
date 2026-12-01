@@ -8,19 +8,19 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Campaign">
-<title>Campaign Tracker</title>
+<meta name="apple-mobile-web-app-title" content="Batique’">
+<title>Batique’</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/ct-180.png">
-<link rel="icon" href="icons/ct-32.png" sizes="32x32">
-<link rel="icon" href="icons/ct-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/bt-180.png">
+<link rel="icon" href="icons/bt-32.png" sizes="32x32">
+<link rel="icon" href="icons/bt-192.png" sizes="192x192">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#F8EFE8; --panel:#FFFBF7; --line:#F0E2D9; --ink:#3A2420; --mute:#8A6C62;
-  --accent:#B23A68; --tint:#F7DDE6; --tintink:#8C2450; --pop:#F4E3B5;
+  --accent:#D6337F; --tint:#FCE1ED; --tintink:#A11F5F; --pop:#F6E3B4; --teal:#5FA295; --mustard:#D99A2B; --peach:#EE8F7E;
   --brown:#6B4436; --brown2:#4E2F27; --rose2:#C66FA6;
   --good:#4F7A45; --goodbg:#E3EEDA; --warn:#8A4B1E; --warnbg:#F8E7D2; --bad:#B4233A; --badbg:#FBE1E4;
   --ease:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.34,1.4,.64,1);
@@ -267,33 +267,33 @@ nav{padding-left:calc(16px + env(safe-area-inset-left));padding-right:calc(16px 
 html[lang="zh-Hans"] body{font-family:var(--font),"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
 
 /* ===== Rose & cocoa theme + motion ===== */
-body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23B23A68' fill-opacity='.045'%3E%3Cg transform='translate(24 28)'%3E%3Ccircle r='3.2'/%3E%3Cellipse cy='-7' rx='3.6' ry='5'/%3E%3Cellipse cy='7' rx='3.6' ry='5'/%3E%3Cellipse cx='-7' rx='5' ry='3.6'/%3E%3Cellipse cx='7' rx='5' ry='3.6'/%3E%3C/g%3E%3Cg transform='translate(86 84) rotate(30)'%3E%3Ccircle r='2.4'/%3E%3Cellipse cy='-5.5' rx='2.7' ry='3.8'/%3E%3Cellipse cy='5.5' rx='2.7' ry='3.8'/%3E%3Cellipse cx='-5.5' rx='3.8' ry='2.7'/%3E%3Cellipse cx='5.5' rx='3.8' ry='2.7'/%3E%3C/g%3E%3Cpath d='M70 30c6-6 14-6 18 0-6 2-12 4-18 0zM30 92c5-5 12-5 15 0-5 2-10 3-15 0z'/%3E%3C/g%3E%3C/svg%3E") repeat fixed}
+body{background:var(--bg) url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22220%22 height=%22220%22 viewBox=%220 0 220 220%22%3E%3Cg transform=%22translate(58 62) rotate(0) scale(1)%22 fill=%22none%22 stroke=%22%23D6337F%22 stroke-opacity=%220.09%22 stroke-width=%221.4%22%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(72)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(144)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(216)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(288)%22/%3E%3Cg stroke-dasharray=%22.1 3%22 stroke-linecap=%22round%22 stroke-width=%221.6%22%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(36)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(108)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(252)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(324)%22/%3E%3C/g%3E%3Cpath d=%22M0 0L9 -16%22 stroke-width=%221.2%22/%3E%3Cg fill=%22%23D6337F%22 fill-opacity=%220.126%22 stroke=%22none%22%3E%3Ccircle cx=%229%22 cy=%22-16%22 r=%221.6%22/%3E%3Ccircle cx=%226%22 cy=%22-19%22 r=%221.1%22/%3E%3Ccircle cx=%2212%22 cy=%22-13%22 r=%221.1%22/%3E%3C/g%3E%3C/g%3E%3Cg transform=%22translate(170 166) rotate(28) scale(0.72)%22 fill=%22none%22 stroke=%22%23D6337F%22 stroke-opacity=%220.09%22 stroke-width=%221.4%22%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(72)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(144)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(216)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(288)%22/%3E%3Cg stroke-dasharray=%22.1 3%22 stroke-linecap=%22round%22 stroke-width=%221.6%22%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(36)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(108)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(252)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(324)%22/%3E%3C/g%3E%3Cpath d=%22M0 0L9 -16%22 stroke-width=%221.2%22/%3E%3Cg fill=%22%23D6337F%22 fill-opacity=%220.126%22 stroke=%22none%22%3E%3Ccircle cx=%229%22 cy=%22-16%22 r=%221.6%22/%3E%3Ccircle cx=%226%22 cy=%22-19%22 r=%221.1%22/%3E%3Ccircle cx=%2212%22 cy=%22-13%22 r=%221.1%22/%3E%3C/g%3E%3C/g%3E%3Cg transform=%22translate(92 92) rotate(40) scale(1)%22 fill=%22none%22 stroke=%22%236B4436%22 stroke-opacity=%220.08%22 stroke-width=%221.4%22%3E%3Cpath d=%22M0 0C8 -8 20 -8 28 0C20 8 8 8 0 0Z%22/%3E%3Cpath d=%22M2 0H25%22 stroke-dasharray=%22.1 3%22 stroke-linecap=%22round%22 stroke-width=%221.6%22/%3E%3C/g%3E%3Cg transform=%22translate(20 120) rotate(-30) scale(0.9)%22 fill=%22none%22 stroke=%22%236B4436%22 stroke-opacity=%220.08%22 stroke-width=%221.4%22%3E%3Cpath d=%22M0 0C8 -8 20 -8 28 0C20 8 8 8 0 0Z%22/%3E%3Cpath d=%22M2 0H25%22 stroke-dasharray=%22.1 3%22 stroke-linecap=%22round%22 stroke-width=%221.6%22/%3E%3C/g%3E%3Cg transform=%22translate(140 140) rotate(200) scale(0.8)%22 fill=%22none%22 stroke=%22%236B4436%22 stroke-opacity=%220.08%22 stroke-width=%221.4%22%3E%3Cpath d=%22M0 0C8 -8 20 -8 28 0C20 8 8 8 0 0Z%22/%3E%3Cpath d=%22M2 0H25%22 stroke-dasharray=%22.1 3%22 stroke-linecap=%22round%22 stroke-width=%221.6%22/%3E%3C/g%3E%3Cg transform=%22translate(196 40) rotate(120) scale(0.8)%22 fill=%22none%22 stroke=%22%236B4436%22 stroke-opacity=%220.08%22 stroke-width=%221.4%22%3E%3Cpath d=%22M0 0C8 -8 20 -8 28 0C20 8 8 8 0 0Z%22/%3E%3Cpath d=%22M2 0H25%22 stroke-dasharray=%22.1 3%22 stroke-linecap=%22round%22 stroke-width=%221.6%22/%3E%3C/g%3E%3Cg transform=%22translate(120 40) rotate(10) scale(1)%22 fill=%22none%22 stroke=%22%236B4436%22 stroke-opacity=%220.08%22 stroke-width=%221.4%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M0 0C4 -12 20 -14 24 -4C27 4 18 8 14 2C12 -2 16 -5 18 -3%22/%3E%3C/g%3E%3Cg transform=%22translate(30 190) rotate(-20) scale(1)%22 fill=%22none%22 stroke=%22%236B4436%22 stroke-opacity=%220.08%22 stroke-width=%221.4%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M0 0C4 -12 20 -14 24 -4C27 4 18 8 14 2C12 -2 16 -5 18 -3%22/%3E%3C/g%3E%3Cg transform=%22translate(176 96) rotate(160) scale(0.8)%22 fill=%22none%22 stroke=%22%236B4436%22 stroke-opacity=%220.08%22 stroke-width=%221.4%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M0 0C4 -12 20 -14 24 -4C27 4 18 8 14 2C12 -2 16 -5 18 -3%22/%3E%3C/g%3E%3Ccircle cx=%22110%22 cy=%22170%22 r=%221.3%22 fill=%22%23D6337F%22 fill-opacity=%220.1%22/%3E%3Ccircle cx=%22118%22 cy=%22178%22 r=%221.3%22 fill=%22%23D6337F%22 fill-opacity=%220.1%22/%3E%3Ccircle cx=%22102%22 cy=%22180%22 r=%221.3%22 fill=%22%23D6337F%22 fill-opacity=%220.1%22/%3E%3Ccircle cx=%22200%22 cy=%22210%22 r=%221.3%22 fill=%22%23D6337F%22 fill-opacity=%220.1%22/%3E%3Ccircle cx=%2214%22 cy=%2224%22 r=%221.3%22 fill=%22%23D6337F%22 fill-opacity=%220.1%22/%3E%3Ccircle cx=%22210%22 cy=%22120%22 r=%221.3%22 fill=%22%23D6337F%22 fill-opacity=%220.1%22/%3E%3Ccircle cx=%2280%22 cy=%22140%22 r=%221.3%22 fill=%22%23D6337F%22 fill-opacity=%220.1%22/%3E%3Ccircle cx=%22150%22 cy=%2270%22 r=%221.3%22 fill=%22%23D6337F%22 fill-opacity=%220.1%22/%3E%3C/svg%3E') repeat fixed;background-size:220px 220px}
 html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
 .card,.stat,.calgrid{box-shadow:var(--shadow)}
 .card{border-radius:22px}
 button{transition:transform .35s var(--spring),background-color .3s var(--ease),color .3s var(--ease),box-shadow .3s var(--ease),opacity .3s var(--ease);will-change:transform}
 button:active{opacity:1;transform:scale(.95);transition-duration:.12s}
 button:disabled{transform:none}
-.wide.primary,#lock button,#profbtn{background:linear-gradient(135deg,var(--accent),#C7568A);box-shadow:0 6px 16px rgba(178,58,104,.25)}
-.wide.primary:active,#lock button:active{box-shadow:0 2px 8px rgba(178,58,104,.25)}
+.wide.primary,#lock button,#profbtn{background:linear-gradient(135deg,var(--accent),#EE5C9E);box-shadow:0 6px 16px rgba(214,51,127,.25)}
+.wide.primary:active,#lock button:active{box-shadow:0 2px 8px rgba(214,51,127,.25)}
 .stat.hot{background:linear-gradient(145deg,var(--brown),var(--brown2))}
 .stat.hot b{color:var(--pop)}
-.logo{background:linear-gradient(145deg,var(--accent),#8C2450)}
+.logo{background:linear-gradient(145deg,var(--accent),#9C1F5C)}
 .num,.badge{background:var(--pop);color:var(--brown2)}
 .kicker{color:var(--accent);letter-spacing:.04em;text-transform:uppercase;font-size:11px}
 h1,h2{color:var(--brown2)}
 .av{background:var(--tint);color:var(--tintink)}
 .seg button,.fchips button,.mini button{transition:background-color .35s var(--ease),color .35s var(--ease),transform .35s var(--spring)}
-.seg button[aria-pressed="true"],.fchips button[aria-pressed="true"],.calgrid button[aria-pressed="true"]{background:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(178,58,104,.25)}
+.seg button[aria-pressed="true"],.fchips button[aria-pressed="true"],.calgrid button[aria-pressed="true"]{background:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(214,51,127,.25)}
 .fchips{scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .fchips button{scroll-snap-align:start}
 .card input:focus,.compose textarea:focus,#lock input:focus{outline:0;box-shadow:0 0 0 2px var(--accent) inset;transition:box-shadow .25s var(--ease)}
 .card input,.compose textarea,#lock input,.ed select,.ed textarea{transition:box-shadow .25s var(--ease),background-color .25s var(--ease)}
 /* bottom bar with a gliding highlight */
 nav .in{position:relative;background:rgba(255,251,247,.86);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
-  box-shadow:0 10px 30px rgba(78,47,39,.16),0 0 0 1px rgba(178,58,104,.06) inset}
+  box-shadow:0 10px 30px rgba(78,47,39,.16),0 0 0 1px rgba(214,51,127,.06) inset}
 nav .glide{position:absolute;top:6px;left:0;height:48px;border-radius:18px;background:var(--tint);z-index:0;pointer-events:none;
-  transition:transform .5s var(--ease),width .5s var(--ease);box-shadow:0 2px 8px rgba(178,58,104,.12)}
+  transition:transform .5s var(--ease),width .5s var(--ease);box-shadow:0 2px 8px rgba(214,51,127,.12)}
 nav button{position:relative;z-index:1;transition:color .35s var(--ease),transform .35s var(--spring)}
 nav button[aria-current="true"]{background:none;color:var(--tintink)}
 nav.ready .glide{opacity:1} nav .glide{opacity:0}
@@ -311,6 +311,58 @@ nav.ready .glide{opacity:1} nav .glide{opacity:0}
 #toast{background:var(--brown2);border-radius:16px;box-shadow:0 10px 24px rgba(78,47,39,.25);animation:inU .35s var(--ease) both}
 .calgrid button.today{box-shadow:0 0 0 2px var(--accent) inset}
 .empty{border-color:#E3C9C0}
+
+/* ===== batik details ===== */
+:root{--batik-on:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2264%22 viewBox=%220 0 64 64%22%3E%3Cg transform=%22translate(16 18) rotate(0) scale(0.42)%22 fill=%22none%22 stroke=%22%23FFFFFF%22 stroke-opacity=%220.15%22 stroke-width=%221.4%22%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(72)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(144)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(216)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(288)%22/%3E%3Cg stroke-dasharray=%22.1 3%22 stroke-linecap=%22round%22 stroke-width=%221.6%22%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(36)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(108)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(252)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(324)%22/%3E%3C/g%3E%3Cpath d=%22M0 0L9 -16%22 stroke-width=%221.2%22/%3E%3Cg fill=%22%23FFFFFF%22 fill-opacity=%220.210%22 stroke=%22none%22%3E%3Ccircle cx=%229%22 cy=%22-16%22 r=%221.6%22/%3E%3Ccircle cx=%226%22 cy=%22-19%22 r=%221.1%22/%3E%3Ccircle cx=%2212%22 cy=%22-13%22 r=%221.1%22/%3E%3C/g%3E%3C/g%3E%3Cg transform=%22translate(36 40) rotate(30) scale(0.55)%22 fill=%22none%22 stroke=%22%23FFFFFF%22 stroke-opacity=%220.15%22 stroke-width=%221.4%22%3E%3Cpath d=%22M0 0C8 -8 20 -8 28 0C20 8 8 8 0 0Z%22/%3E%3Cpath d=%22M2 0H25%22 stroke-dasharray=%22.1 3%22 stroke-linecap=%22round%22 stroke-width=%221.6%22/%3E%3C/g%3E%3Cg transform=%22translate(50 52) rotate(40) scale(0.3)%22 fill=%22none%22 stroke=%22%23FFFFFF%22 stroke-opacity=%220.15%22 stroke-width=%221.4%22%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(72)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(144)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(216)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(288)%22/%3E%3Cg stroke-dasharray=%22.1 3%22 stroke-linecap=%22round%22 stroke-width=%221.6%22%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(36)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(108)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(252)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(324)%22/%3E%3C/g%3E%3Cpath d=%22M0 0L9 -16%22 stroke-width=%221.2%22/%3E%3Cg fill=%22%23FFFFFF%22 fill-opacity=%220.210%22 stroke=%22none%22%3E%3Ccircle cx=%229%22 cy=%22-16%22 r=%221.6%22/%3E%3Ccircle cx=%226%22 cy=%22-19%22 r=%221.1%22/%3E%3Ccircle cx=%2212%22 cy=%22-13%22 r=%221.1%22/%3E%3C/g%3E%3C/g%3E%3Ccircle cx=%2248%22 cy=%2210%22 r=%221.3%22 fill=%22%23FFFFFF%22 fill-opacity=%220.18%22/%3E%3Ccircle cx=%226%22 cy=%2246%22 r=%221.3%22 fill=%22%23FFFFFF%22 fill-opacity=%220.18%22/%3E%3Ccircle cx=%2230%22 cy=%2258%22 r=%221.3%22 fill=%22%23FFFFFF%22 fill-opacity=%220.18%22/%3E%3C/svg%3E');--batik-hero:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22 viewBox=%220 0 160 160%22%3E%3Cg transform=%22translate(40 44) rotate(0) scale(1)%22 fill=%22none%22 stroke=%22%23FFFFFF%22 stroke-opacity=%220.16%22 stroke-width=%221.4%22%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(72)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(144)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(216)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(288)%22/%3E%3Cg stroke-dasharray=%22.1 3%22 stroke-linecap=%22round%22 stroke-width=%221.6%22%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(36)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(108)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(252)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(324)%22/%3E%3C/g%3E%3Cpath d=%22M0 0L9 -16%22 stroke-width=%221.2%22/%3E%3Cg fill=%22%23FFFFFF%22 fill-opacity=%220.224%22 stroke=%22none%22%3E%3Ccircle cx=%229%22 cy=%22-16%22 r=%221.6%22/%3E%3Ccircle cx=%226%22 cy=%22-19%22 r=%221.1%22/%3E%3Ccircle cx=%2212%22 cy=%22-13%22 r=%221.1%22/%3E%3C/g%3E%3C/g%3E%3Cg transform=%22translate(124 120) rotate(30) scale(0.7)%22 fill=%22none%22 stroke=%22%23FFFFFF%22 stroke-opacity=%220.14%22 stroke-width=%221.4%22%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(72)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(144)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(216)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(288)%22/%3E%3Cg stroke-dasharray=%22.1 3%22 stroke-linecap=%22round%22 stroke-width=%221.6%22%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(36)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(108)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(252)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(324)%22/%3E%3C/g%3E%3Cpath d=%22M0 0L9 -16%22 stroke-width=%221.2%22/%3E%3Cg fill=%22%23FFFFFF%22 fill-opacity=%220.196%22 stroke=%22none%22%3E%3Ccircle cx=%229%22 cy=%22-16%22 r=%221.6%22/%3E%3Ccircle cx=%226%22 cy=%22-19%22 r=%221.1%22/%3E%3Ccircle cx=%2212%22 cy=%22-13%22 r=%221.1%22/%3E%3C/g%3E%3C/g%3E%3Cg transform=%22translate(70 80) rotate(40) scale(1)%22 fill=%22none%22 stroke=%22%23FFFFFF%22 stroke-opacity=%220.12%22 stroke-width=%221.4%22%3E%3Cpath d=%22M0 0C8 -8 20 -8 28 0C20 8 8 8 0 0Z%22/%3E%3Cpath d=%22M2 0H25%22 stroke-dasharray=%22.1 3%22 stroke-linecap=%22round%22 stroke-width=%221.6%22/%3E%3C/g%3E%3Cg transform=%22translate(10 110) rotate(-30) scale(0.9)%22 fill=%22none%22 stroke=%22%23FFFFFF%22 stroke-opacity=%220.12%22 stroke-width=%221.4%22%3E%3Cpath d=%22M0 0C8 -8 20 -8 28 0C20 8 8 8 0 0Z%22/%3E%3Cpath d=%22M2 0H25%22 stroke-dasharray=%22.1 3%22 stroke-linecap=%22round%22 stroke-width=%221.6%22/%3E%3C/g%3E%3Cg transform=%22translate(96 22) rotate(10) scale(1)%22 fill=%22none%22 stroke=%22%23FFFFFF%22 stroke-opacity=%220.12%22 stroke-width=%221.4%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M0 0C4 -12 20 -14 24 -4C27 4 18 8 14 2C12 -2 16 -5 18 -3%22/%3E%3C/g%3E%3Cg transform=%22translate(24 140) rotate(-20) scale(0.9)%22 fill=%22none%22 stroke=%22%23FFFFFF%22 stroke-opacity=%220.12%22 stroke-width=%221.4%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M0 0C4 -12 20 -14 24 -4C27 4 18 8 14 2C12 -2 16 -5 18 -3%22/%3E%3C/g%3E%3Ccircle cx=%22140%22 cy=%2220%22 r=%221.3%22 fill=%22%23FFFFFF%22 fill-opacity=%220.2%22/%3E%3Ccircle cx=%22150%22 cy=%2270%22 r=%221.3%22 fill=%22%23FFFFFF%22 fill-opacity=%220.2%22/%3E%3Ccircle cx=%2280%22 cy=%22140%22 r=%221.3%22 fill=%22%23FFFFFF%22 fill-opacity=%220.2%22/%3E%3Ccircle cx=%2260%22 cy=%2210%22 r=%221.3%22 fill=%22%23FFFFFF%22 fill-opacity=%220.2%22/%3E%3C/svg%3E');--bunga:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22%3E%3Cg transform=%22translate(12 13) scale(.42)%22 fill=%22%23D6337F%22%3E%3Cpath d=%22M0 0C-10 -6 -10 -20 0 -24C10 -20 10 -6 0 0Z%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M0 0C-10 -6 -10 -20 0 -24C10 -20 10 -6 0 0Z%22 transform=%22rotate(72)%22/%3E%3Cpath d=%22M0 0C-10 -6 -10 -20 0 -24C10 -20 10 -6 0 0Z%22 transform=%22rotate(144)%22/%3E%3Cpath d=%22M0 0C-10 -6 -10 -20 0 -24C10 -20 10 -6 0 0Z%22 transform=%22rotate(216)%22/%3E%3Cpath d=%22M0 0C-10 -6 -10 -20 0 -24C10 -20 10 -6 0 0Z%22 transform=%22rotate(288)%22/%3E%3Ccircle r=%224%22 fill=%22%23F4E3B5%22/%3E%3C/g%3E%3C/svg%3E');--songket:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%228%22 viewBox=%220 0 24 8%22%3E%3Cpath d=%22M0 4L6 0L12 4L18 0L24 4M0 4L6 8L12 4L18 8L24 4%22 fill=%22none%22 stroke=%22%23D6337F%22 stroke-opacity=%22.35%22 stroke-width=%221%22/%3E%3Ccircle cx=%226%22 cy=%224%22 r=%221%22 fill=%22%23D6337F%22 fill-opacity=%22.5%22/%3E%3Ccircle cx=%2218%22 cy=%224%22 r=%221%22 fill=%22%23D6337F%22 fill-opacity=%22.5%22/%3E%3C/svg%3E')}
+.wide.primary,#lock button,#profbtn,.seg button[aria-pressed="true"],.fchips button[aria-pressed="true"],.calgrid button[aria-pressed="true"]{
+  background:var(--batik-on) 0 0/64px 64px,linear-gradient(135deg,#B8246A 0%,var(--accent) 40%,#F06AA8 100%)}
+.wide.primary{position:relative;overflow:hidden;letter-spacing:.01em}
+.wide.primary:after,#lock button:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);transform:translateX(-120%);transition:transform .9s var(--ease)}
+#lock button{position:relative;overflow:hidden}
+.wide.primary:hover:after,#lock button:hover:after,.wide.primary:focus-visible:after{transform:translateX(120%)}
+.stat.hot,.hero{background:var(--batik-hero) 0 0/160px 160px,linear-gradient(140deg,#4E2F27 0%,#8E2457 55%,#D6337F 100%)}
+.logo{background:var(--batik-on) 0 0/48px 48px,linear-gradient(145deg,#F06AA8,var(--accent) 45%,#9C1F5C)}
+h2{display:flex;align-items:center;gap:8px}
+h2:before{content:"";width:18px;height:18px;flex:none;background:var(--bunga) center/contain no-repeat}
+.calhead h2:before{display:none}
+.card{position:relative;border:1px solid rgba(214,51,127,.07)}
+.compose{overflow:hidden}
+.compose:before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--songket) repeat-x 0 0/24px 8px;opacity:.8}
+.compose:after{content:"";position:absolute;right:-30px;bottom:-30px;width:150px;height:150px;opacity:.55;pointer-events:none;
+  background:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22220%22 height=%22220%22 viewBox=%220 0 220 220%22%3E%3Cg transform=%22translate(58 62) rotate(0) scale(1)%22 fill=%22none%22 stroke=%22%23D6337F%22 stroke-opacity=%220.09%22 stroke-width=%221.4%22%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(72)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(144)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(216)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(288)%22/%3E%3Cg stroke-dasharray=%22.1 3%22 stroke-linecap=%22round%22 stroke-width=%221.6%22%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(36)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(108)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(252)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(324)%22/%3E%3C/g%3E%3Cpath d=%22M0 0L9 -16%22 stroke-width=%221.2%22/%3E%3Cg fill=%22%23D6337F%22 fill-opacity=%220.126%22 stroke=%22none%22%3E%3Ccircle cx=%229%22 cy=%22-16%22 r=%221.6%22/%3E%3Ccircle cx=%226%22 cy=%22-19%22 r=%221.1%22/%3E%3Ccircle cx=%2212%22 cy=%22-13%22 r=%221.1%22/%3E%3C/g%3E%3C/g%3E%3Cg transform=%22translate(170 166) rotate(28) scale(0.72)%22 fill=%22none%22 stroke=%22%23D6337F%22 stroke-opacity=%220.09%22 stroke-width=%221.4%22%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(72)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(144)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(216)%22/%3E%3Cpath d=%22M0 0C-10 -6.0 -10.5 -20.4 0 -24C10.5 -20.4 10 -6.0 0 0Z%22 transform=%22rotate(288)%22/%3E%3Cg stroke-dasharray=%22.1 3%22 stroke-linecap=%22round%22 stroke-width=%221.6%22%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(36)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(108)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(252)%22/%3E%3Cpath d=%22M0 0C-5 -4 -5 -12 0 -14C5 -12 5 -4 0 0Z%22 transform=%22rotate(324)%22/%3E%3C/g%3E%3Cpath d=%22M0 0L9 -16%22 stroke-width=%221.2%22/%3E%3Cg fill=%22%23D6337F%22 fill-opacity=%220.126%22 stroke=%22none%22%3E%3Ccircle cx=%229%22 cy=%22-16%22 r=%221.6%22/%3E%3Ccircle cx=%226%22 cy=%22-19%22 r=%221.1%22/%3E%3Ccircle cx=%2212%22 cy=%22-13%22 r=%221.1%22/%3E%3C/g%3E%3C/g%3E%3Cg transform=%22translate(92 92) rotate(40) scale(1)%22 fill=%22none%22 stroke=%22%236B4436%22 stroke-opacity=%220.08%22 stroke-width=%221.4%22%3E%3Cpath d=%22M0 0C8 -8 20 -8 28 0C20 8 8 8 0 0Z%22/%3E%3Cpath d=%22M2 0H25%22 stroke-dasharray=%22.1 3%22 stroke-linecap=%22round%22 stroke-width=%221.6%22/%3E%3C/g%3E%3Cg transform=%22translate(20 120) rotate(-30) scale(0.9)%22 fill=%22none%22 stroke=%22%236B4436%22 stroke-opacity=%220.08%22 stroke-width=%221.4%22%3E%3Cpath d=%22M0 0C8 -8 20 -8 28 0C20 8 8 8 0 0Z%22/%3E%3Cpath d=%22M2 0H25%22 stroke-dasharray=%22.1 3%22 stroke-linecap=%22round%22 stroke-width=%221.6%22/%3E%3C/g%3E%3Cg transform=%22translate(140 140) rotate(200) scale(0.8)%22 fill=%22none%22 stroke=%22%236B4436%22 stroke-opacity=%220.08%22 stroke-width=%221.4%22%3E%3Cpath d=%22M0 0C8 -8 20 -8 28 0C20 8 8 8 0 0Z%22/%3E%3Cpath d=%22M2 0H25%22 stroke-dasharray=%22.1 3%22 stroke-linecap=%22round%22 stroke-width=%221.6%22/%3E%3C/g%3E%3Cg transform=%22translate(196 40) rotate(120) scale(0.8)%22 fill=%22none%22 stroke=%22%236B4436%22 stroke-opacity=%220.08%22 stroke-width=%221.4%22%3E%3Cpath d=%22M0 0C8 -8 20 -8 28 0C20 8 8 8 0 0Z%22/%3E%3Cpath d=%22M2 0H25%22 stroke-dasharray=%22.1 3%22 stroke-linecap=%22round%22 stroke-width=%221.6%22/%3E%3C/g%3E%3Cg transform=%22translate(120 40) rotate(10) scale(1)%22 fill=%22none%22 stroke=%22%236B4436%22 stroke-opacity=%220.08%22 stroke-width=%221.4%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M0 0C4 -12 20 -14 24 -4C27 4 18 8 14 2C12 -2 16 -5 18 -3%22/%3E%3C/g%3E%3Cg transform=%22translate(30 190) rotate(-20) scale(1)%22 fill=%22none%22 stroke=%22%236B4436%22 stroke-opacity=%220.08%22 stroke-width=%221.4%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M0 0C4 -12 20 -14 24 -4C27 4 18 8 14 2C12 -2 16 -5 18 -3%22/%3E%3C/g%3E%3Cg transform=%22translate(176 96) rotate(160) scale(0.8)%22 fill=%22none%22 stroke=%22%236B4436%22 stroke-opacity=%220.08%22 stroke-width=%221.4%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M0 0C4 -12 20 -14 24 -4C27 4 18 8 14 2C12 -2 16 -5 18 -3%22/%3E%3C/g%3E%3Ccircle cx=%22110%22 cy=%22170%22 r=%221.3%22 fill=%22%23D6337F%22 fill-opacity=%220.1%22/%3E%3Ccircle cx=%22118%22 cy=%22178%22 r=%221.3%22 fill=%22%23D6337F%22 fill-opacity=%220.1%22/%3E%3Ccircle cx=%22102%22 cy=%22180%22 r=%221.3%22 fill=%22%23D6337F%22 fill-opacity=%220.1%22/%3E%3Ccircle cx=%22200%22 cy=%22210%22 r=%221.3%22 fill=%22%23D6337F%22 fill-opacity=%220.1%22/%3E%3Ccircle cx=%2214%22 cy=%2224%22 r=%221.3%22 fill=%22%23D6337F%22 fill-opacity=%220.1%22/%3E%3Ccircle cx=%22210%22 cy=%22120%22 r=%221.3%22 fill=%22%23D6337F%22 fill-opacity=%220.1%22/%3E%3Ccircle cx=%2280%22 cy=%22140%22 r=%221.3%22 fill=%22%23D6337F%22 fill-opacity=%220.1%22/%3E%3Ccircle cx=%22150%22 cy=%2270%22 r=%221.3%22 fill=%22%23D6337F%22 fill-opacity=%220.1%22/%3E%3C/svg%3E') 0 0/220px 220px;-webkit-mask:radial-gradient(circle at 70% 70%,#000 20%,transparent 70%);mask:radial-gradient(circle at 70% 70%,#000 20%,transparent 70%)}
+nav .glide{background:var(--batik-on) 0 0/48px 48px,linear-gradient(135deg,var(--accent),#F06AA8);box-shadow:0 6px 14px rgba(214,51,127,.3)}
+nav button[aria-current="true"]{color:#fff}
+.av{background:linear-gradient(145deg,#FBE6EE,#F2D2DD);box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(214,51,127,.18)}
+.pill.tint{background:linear-gradient(135deg,#F9E3EB,#F4D6E1)}
+/* home hero */
+.hero{color:#fff;border-radius:26px;padding:20px 18px 16px;margin:4px 0 12px;position:relative;overflow:hidden;box-shadow:0 14px 30px rgba(78,47,39,.22)}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--songket) repeat-x 0 0/24px 8px;filter:brightness(4) saturate(0);opacity:.35}
+.hero .hi{font-size:13px;font-weight:600;opacity:.85;letter-spacing:.02em}
+.hero .big{font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-top:2px}
+.hero .next{margin-top:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:10px 12px;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;gap:10px;align-items:center;font-size:13px}
+.hero .next b{display:block;font-size:14px}
+.hero .next .k{flex:none;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--pop);color:var(--brown2);border-radius:8px;padding:3px 7px}
+.hero .hstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 8px}
+.hero .hstats button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:16px;padding:10px 8px;text-align:left}
+.hero .hstats b{display:block;font-size:24px;font-weight:800;line-height:1.1;color:var(--pop)}
+.hero .hstats span{font-size:11px;font-weight:600;opacity:.85}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 6px}
+.quick button{background:var(--panel);border-radius:18px;padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;color:var(--brown);box-shadow:var(--shadow);border:1px solid rgba(214,51,127,.07)}
+.quick i{width:40px;height:40px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;
+  background:var(--batik-on) 0 0/40px 40px,linear-gradient(145deg,#F06AA8,var(--accent))}
+.quick button:nth-child(2) i{background:var(--batik-on) 0 0/40px 40px,linear-gradient(145deg,#F0BE55,#C98A1E)}
+.quick button:nth-child(3) i{background:var(--batik-on) 0 0/40px 40px,linear-gradient(145deg,#8CC7B9,#4F8F82)}
+.quick button:nth-child(4) i{background:var(--batik-on) 0 0/40px 40px,linear-gradient(145deg,#8A6052,#4E2F27)}
+.quick svg{width:20px;height:20px}
+
+/* ===== Batique' brand ===== */
+.logo{background:url("icons/bt-logo.jpg") center/cover !important;box-shadow:0 6px 16px rgba(214,51,127,.28),0 0 0 2px #fff}
+.logo span,.logo:after{display:none !important}
+header.top h1{font-weight:800;letter-spacing:-.01em}
+.hero .banner{margin:-20px -18px 14px;height:122px;background:url("icons/bt-banner.jpg") center/cover;position:relative}
+.hero .banner:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:28px;background:linear-gradient(transparent,rgba(78,47,39,.35))}
+.quick button:nth-child(1) i{background:var(--batik-on) 0 0/40px 40px,linear-gradient(145deg,#F06AA8,#C42470)}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none !important;transition:none !important;scroll-behavior:auto !important}}
 </style>
 </head>
@@ -322,7 +374,7 @@ nav.ready .glide{opacity:1} nav .glide{opacity:0}
   <form id="f-team" autocomplete="off" hidden>
     <div class="logo lg" aria-hidden="true"><span>CT</span></div>
     <div class="kicker">Step 1 of 2 · Team only</div>
-    <h1>Campaign Tracker</h1>
+    <h1>Batique’</h1>
     <p class="mute small">Enter the shared team password.</p>
     <input id="pw" type="password" placeholder="Team password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
     <button type="submit">Continue</button>
@@ -379,7 +431,7 @@ nav.ready .glide{opacity:1} nav .glide{opacity:0}
       <div class="logo" aria-hidden="true"><span>CT</span></div>
       <div>
         <div class="mute small" id="who"></div>
-        <h1 id="title">Campaign Tracker</h1>
+        <h1 id="title">Batique’</h1>
         <div class="mute small" id="updated"></div>
       </div>
     </div>
@@ -537,7 +589,7 @@ function dueBlock(date, hm) { // a short block ending the day at most
   const [h, m] = hm.split(":").map(Number), len = Math.max(1, Math.min(30, 24 * 60 - (h * 60 + m)));
   return stamp(date, hm) + "/" + stamp(date, hm, len);
 }
-const SITE_LINE = () => "Campaign Tracker: " + location.origin + location.pathname;
+const SITE_LINE = () => "Batique’: " + location.origin + location.pathname;
 function shootUrl(x, d) {
   if (!x.date) return "";
   const st = x.time || "09:00", et = x.endTime || null;
@@ -565,7 +617,7 @@ function calUrl(t, d) {
     dates = stamp(t.deadline, hm) + "/" + stamp(t.deadline, hm, len); text = "Deadline: " + t.task;
   }
   else return "";
-  const details = [t.notes, names.length ? "Assigned: " + names.join(", ") : "", "Campaign Tracker: " + location.origin + location.pathname].filter(Boolean).join("\n\n");
+  const details = [t.notes, names.length ? "Assigned: " + names.join(", ") : "", "Batique’: " + location.origin + location.pathname].filter(Boolean).join("\n\n");
   const q = new URLSearchParams({action: "TEMPLATE", text, dates, details, ctz: "Asia/Kuala_Lumpur"});
   if (emails.length) q.set("add", emails.join(","));
   return "https://calendar.google.com/calendar/render?" + q.toString();
@@ -650,6 +702,7 @@ function readTaskForm() {
 function canWrite(d) { return !!((d && d.submitToken) || (profile() || {}).gh); }
 function mine(t) { const me = lastData && findMe(lastData); return !!(me && assignees(t).includes(me.name)); }
 function myTasksHtml(d) {
+  window.__nextUp = null;
   const me = findMe(d); if (!me) return "";
   const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
   const items = [];
@@ -663,8 +716,9 @@ function myTasksHtml(d) {
     items.push({key: m.date + (m.time || ""), kind: "Meeting", title: m.title, when: fmtDate(m.date) + (m.time ? ", " + fmtTime(m.time) : "") + (m.location ? " · " + m.location : ""), tab: "tasks"}); });
   (d.outreach || []).forEach(b => { if ((b.followBy || []).includes(me.name) && b.next && b.next >= today && !/confirmed|declined/i.test(b.status || ""))
     items.push({key: b.next, kind: "Follow up", title: b.brand, when: fmtDate(b.next) + ", " + fmtTime(b.nextTime || DEF_DUE), tab: "brands"}); });
-  if (!items.length) return "";
   items.sort((a, b) => a.key.localeCompare(b.key));
+  window.__nextUp = items[0] || null;
+  if (!items.length) return "";
   return `<h2>${T("Coming up for you ({n})", {n: items.length})}</h2><div class="card">${items.map(x => `<div class="mytask">
     <div class="head"><div><span class="pill tint" style="font-size:11px;padding:2px 8px;margin-right:6px">${T(x.kind)}</span><span class="u" style="font-weight:700">${esc(x.title)}</span></div>${x.right || ""}</div>
     ${x.when ? `<div class="mute small" style="margin-top:4px">${esc(x.when)}</div>` : ""}
@@ -910,7 +964,7 @@ async function downloadFile(f) {
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 // ---- Schedule: month calendar + day agenda + memos ----
-const KIND_COLOR = {Meeting: "#B23A68", Task: "#C0703A", Shoot: "#5E8C55", "Follow up": "#9B4F9E", Memo: "#7A5A50"};
+const KIND_COLOR = {Meeting: "#D6337F", Task: "#D99A2B", Shoot: "#5FA295", "Follow up": "#EE8F7E", Memo: "#7A5A50"};
 const todayKL = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
 let cal = null; // {y, m, sel}
 let calFilter = "All";
@@ -1343,7 +1397,7 @@ const money = n => { const v = Number(n || 0), a = Math.abs(v), dec = Number.isI
   return (v < 0 ? "−" : "") + "RM " + a.toLocaleString("en-MY", {minimumFractionDigits: dec, maximumFractionDigits: dec}); };
 
 function render(d) {
-  $("title").textContent = d.title || "Campaign Tracker";
+  $("title").textContent = "Batique’";
   $("updated").textContent = d.updated ? T("Updated {date}", {date: fmtShort(d.updated)}) : "";
   const tasks = d.tasks || [], out = d.outreach || [], shoots = d.shoots || [], budget = d.budget || [], log = d.log || [];
   const open = tasks.filter(t => !/done|complete/i.test(t.status || "")).length;
@@ -1354,7 +1408,24 @@ function render(d) {
   const offer = d.offer || {};
   const inbox = d.inbox || [];
   const canSubmit = !!(d.submitToken || (profile() || {}).gh);
+  const myUp = myTasksHtml(d), nx = window.__nextUp, hr = new Date(Date.now() + 8 * 3600e3).getUTCHours();
+  const meN = (findMe(d) || profile() || {}).name || "";
+  const ic = {cal: '<path d="M4 6h16v14H4z"/><path d="M4 10h16M9 3v4M15 3v4"/>', task: '<path d="M5 12l4 4 10-10"/>', file: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>', brand: '<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>'};
+  const q = (tab, k, label) => `<button data-goto="${tab}"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg></i>${T(label)}</button>`;
   s.overview = `
+    <section class="hero">
+      <div class="banner" role="img" aria-label="Batique’"></div>
+      <div class="hi">${T(hr < 12 ? "Good morning" : hr < 18 ? "Good afternoon" : "Good evening")}${meN ? ", " + esc(meN.split(" ")[0]) : ""}</div>
+      <div class="big">${esc(fmtDate(new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10)))}</div>
+      <div class="hstats">
+        <button data-goto="tasks"><b>${open}</b><span>${T("Open tasks")}</span></button>
+        <button data-goto="brands"><b>${out.length}</b><span>${T("Brands")}</span></button>
+        <button data-goto="shoots"><b>${upcoming}</b><span>${T("Shoots ahead")}</span></button>
+      </div>
+      ${nx ? `<div class="next"><span class="k">${T("Next")}</span><div style="min-width:0"><b class="u" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(nx.title)}</b><span style="opacity:.85">${T(nx.kind)}${nx.when ? " · " + esc(nx.when) : ""}</span></div></div>`
+        : `<div class="next"><span class="k">${T("Next")}</span><div>${T("Nothing coming up for you. Enjoy!")}</div></div>`}
+    </section>
+    <div class="quick">${q("schedule", "cal", "Schedule")}${q("tasks", "task", "Tasks")}${q("files", "file", "Files")}${q("brands", "brand", "Brands")}</div>
     <form class="card compose" id="cp-form" autocomplete="off">
       <div style="font-weight:700;font-size:16px">What are you working on?</div>
       <div class="mute small" style="margin-top:2px">Brands, shoots, tasks, money in or out. It gets sorted into the tracker.</div>
@@ -1362,7 +1433,7 @@ function render(d) {
       <button class="wide primary" type="submit">Submit</button>`
       : `<div class="note">Team updates are off. Ask an admin to turn them on.</div>`}
     </form>
-    ${myTasksHtml(d)}
+    ${myUp}
     ${(() => {
       const meName = ((profile() || {}).name || "").trim().toLowerCase();
       const admin = isAdmin();
@@ -1377,11 +1448,6 @@ function render(d) {
       : `<div class="txt">${esc(x.text)}</div>${mineOnly(x) && canSubmit ? `<div class="mini"><button data-ib="edit">Edit</button><button data-ib="del" style="color:var(--bad)">Delete</button></div>` : ""}`}
     </div>`).join("")}</div>`;
     })()}
-    <div class="stats">
-      <div class="stat hot"><b>${open}</b><span>Open tasks</span></div>
-      <div class="stat"><b>${out.length}</b><span>Brands</span></div>
-      <div class="stat"><b>${upcoming}</b><span>Shoots ahead</span></div>
-    </div>
     <h2>Team</h2>
     <div class="card">${(d.team || []).map(m => `
       <div class="row mid">${m.name ? `<div class="av" aria-hidden="true">${esc(m.name.trim().charAt(0).toUpperCase())}</div>` : '<div class="av none" aria-hidden="true"></div>'}<div class="grow"><div>${m.name ? '<span class="nm">' + esc(m.name) + '</span>' + (m.admin ? ' <span class="badge" style="display:inline-block;margin-left:0">Admin</span>' : "") : '<span class="mute" style="font-weight:400">To be added</span>'}</div>

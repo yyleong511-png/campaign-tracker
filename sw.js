@@ -1,6 +1,6 @@
 // App shell only. The encrypted data file is never cached, so the team always sees the latest update.
-const CACHE = "ct-shell-v28";
-const SHELL = ["./", "index.html", "i18n.js", "manifest.webmanifest", "icons/ct-192.png", "icons/ct-512.png", "icons/ct-180.png", "icons/ct-32.png"];
+const CACHE = "ct-shell-v29";
+const SHELL = ["./", "index.html", "i18n.js", "manifest.webmanifest", "icons/bt-192.png", "icons/bt-512.png", "icons/bt-180.png", "icons/bt-32.png", "icons/bt-logo.jpg", "icons/bt-banner.jpg"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
