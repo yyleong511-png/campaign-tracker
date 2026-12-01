@@ -416,6 +416,24 @@ button:active{filter:brightness(1.04)}
 @keyframes spFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes spPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.75}}
 @keyframes spBg{from{transform:scale(1.15) translate(0,0)}to{transform:scale(1.25) translate(-3%,2%)}}
+
+/* ===== sign-up & waiting ===== */
+#lock .ghost{background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,244,249,.55));color:var(--tintink);margin-top:10px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(214,51,127,.15),0 4px 12px rgba(120,40,70,.08)}
+#lock .ghost:before,#lock .ghost:after{display:none}
+.or-line{display:flex;align-items:center;gap:10px;margin:22px 0 2px;color:var(--mute);font-size:12px;font-weight:600}
+.or-line:before,.or-line:after{content:"";flex:1;height:1px;background:var(--line)}
+.waitcard{margin:18px 0 12px;background:var(--panel);border-radius:20px;padding:18px;box-shadow:var(--shadow);border:1px solid rgba(214,51,127,.08)}
+.waitcard .row:first-child{padding-top:0}
+.wdots{display:flex;gap:6px;margin-bottom:12px}
+.wdots i{width:9px;height:9px;border-radius:50%;background:var(--accent);animation:wd 1.2s ease-in-out infinite}
+.wdots i:nth-child(2){animation-delay:.15s}.wdots i:nth-child(3){animation-delay:.3s}
+@keyframes wd{0%,80%,100%{transform:scale(.6);opacity:.35}40%{transform:scale(1);opacity:1}}
+.joinreq{background:var(--batik-on) 0 0/64px 64px,linear-gradient(140deg,#FFF6FA,#FCE1ED);border:1px solid rgba(214,51,127,.18)}
+.joinreq .ed label{margin-top:8px}
+.joinreq .jr-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.joinreq .jr-acts button{margin:0}
+#profbtn.alert:after{content:"";position:absolute;top:2px;right:2px;width:12px;height:12px;border-radius:50%;background:#F5B700;box-shadow:0 0 0 2px #fff}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none !important;transition:none !important;scroll-behavior:auto !important}}
 </style>
 </head>
@@ -479,7 +497,32 @@ button:active{filter:brightness(1.04)}
       <button type="button" id="role-yes" style="margin-top:14px">Yes, that's me</button>
       <button type="button" id="role-no" style="margin-top:10px;background:var(--bg);color:var(--ink)">No, go back</button>
     </div>
-    <button type="button" id="role-skip" style="background:none;color:var(--mute);font-weight:600;margin-top:6px">Skip for now</button>
+    <div class="or-line"><span>New to the team?</span></div>
+    <button type="button" id="role-new" class="ghost">Sign up as a new member</button>
+    <div class="err" role="alert"></div>
+  </form>
+  <!-- New member: sign up, then wait for an admin -->
+  <form id="f-signup" autocomplete="off" hidden>
+    <div class="logo lg" aria-hidden="true"><span>CT</span></div>
+    <div class="kicker">New member</div>
+    <h1>Sign up</h1>
+    <p class="mute small">Tell us who you are. An admin will check your details and let you in.</p>
+    <input id="sg-name" type="text" placeholder="Your name" maxlength="40" required style="margin-bottom:0">
+    <input id="sg-role" type="text" placeholder="Your position (e.g. Photographer)" maxlength="40" list="sg-roles" required style="margin:10px 0 0">
+    <datalist id="sg-roles"><option value="Model"><option value="Photographer"><option value="Videographer"><option value="Makeup Artist"><option value="Stylist"><option value="Editor"><option value="Social Media"></datalist>
+    <input id="sg-email" type="email" placeholder="Email (for calendar invites)" maxlength="80" autocapitalize="off" autocorrect="off" spellcheck="false" required style="margin-top:10px">
+    <button type="submit">Register</button>
+    <button type="button" id="sg-back" class="ghost">Back</button>
+    <div class="err" role="alert"></div>
+  </form>
+  <form id="f-wait" autocomplete="off" hidden>
+    <div class="logo lg" aria-hidden="true"><span>CT</span></div>
+    <div class="kicker">Almost there</div>
+    <h1>Waiting for admin approval</h1>
+    <p class="mute small">Your request was sent. The admin is processing it. This page opens by itself once you're approved.</p>
+    <div class="waitcard"><div class="wdots" aria-hidden="true"><i></i><i></i><i></i></div><div id="wt-info"></div></div>
+    <button type="submit">Check again</button>
+    <button type="button" id="wt-cancel" class="ghost">Cancel my request</button>
     <div class="err" role="alert"></div>
   </form>
   <!-- Returning: personal password -->
@@ -1486,7 +1529,17 @@ function render(d) {
   const meN = (findMe(d) || profile() || {}).name || "";
   const ic = {cal: '<path d="M4 6h16v14H4z"/><path d="M4 10h16M9 3v4M15 3v4"/>', task: '<path d="M5 12l4 4 10-10"/>', file: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>', brand: '<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>'};
   const q = (tab, k, label) => `<button data-goto="${tab}"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg></i>${T(label)}</button>`;
-  s.overview = `
+  const reqs = isAdmin() ? (d.joinRequests || []).filter(r => r.status === "pending") : [];
+  const reqHtml = reqs.map(r => `<h2>${T("New member wants to join")}</h2>
+    <div class="card joinreq" data-jr="${esc(r.id)}"><div class="mute small">${T("Signed up {when}. Check the details, fix anything, then approve.", {when: fmtWhen(r.at)})}</div>
+      <div class="ed" style="border:0;padding:0;margin:0">
+        <label>${T("Name")}<input class="jr-name" value="${esc(r.name)}" maxlength="40"></label>
+        <label>${T("Position")}<input class="jr-role" value="${esc(r.role)}" maxlength="40" list="sg-roles"></label>
+        <label>${T("Email")}<input class="jr-email" type="email" value="${esc(r.email)}" maxlength="80"></label>
+      </div>
+      <div class="jr-acts"><button class="wide primary" data-jract="ok">${T("Approve")}</button><button class="wide" data-jract="no" style="color:var(--bad)">${T("Reject")}</button></div>
+    </div>`).join("");
+  s.overview = `${reqHtml}
     <section class="hero">
       <div class="banner" role="img" aria-label="Batique’"></div>
       <div class="hi">${T(hr < 12 ? "Good morning" : hr < 18 ? "Good afternoon" : "Good evening")}${meN ? ", " + esc(meN.split(" ")[0]) : ""}</div>
@@ -1620,16 +1673,23 @@ async function pinKey(pw, salt) {
 }
 function showLock(form, msg) {
   $("app").hidden = true; $("nav").hidden = true; $("lock").hidden = false; $("langlock").hidden = false;
-  ["f-team", "f-setup", "f-role", "f-login"].forEach(f => { $(f).hidden = f !== form; $(f).querySelector(".err").textContent = ""; });
+  if (form !== "f-wait") stopWaitPoll();
+  ["f-team", "f-setup", "f-role", "f-signup", "f-wait", "f-login"].forEach(f => { $(f).hidden = f !== form; $(f).querySelector(".err").textContent = ""; });
   if (msg) $(form).querySelector(".err").textContent = msg;
   const first = $(form).querySelector("input"); if (first) first.focus({preventScroll: true});
 }
 let lastData = null;
+let jrSeen = "";
 function showApp(d) {
   lastData = d;
   render(d);
   const p = profile();
   setWho(p);
+  const pend = isAdmin() ? (d.joinRequests || []).filter(r => r.status === "pending") : [];
+  $("profbtn").classList.toggle("alert", pend.length > 0);
+  const key = pend.map(r => r.id).join();
+  if (pend.length && key !== jrSeen) setTimeout(() => toast(T("New member sign-up: {names}. See Home to approve.", {names: pend.map(r => r.name).join(", ")})), 600);
+  jrSeen = key;
   $("lock").hidden = true; $("langlock").hidden = true; $("app").hidden = false; $("nav").hidden = false; requestAnimationFrame(placeGlide);
 }
 function lockNow() {
@@ -1644,7 +1704,7 @@ function lockNow() {
 async function load() {
   sdel(KEY_STORE); // older versions kept the key unprotected; remove it
   if (!rawKey) { lockNow(); return; }
-  try { showApp(await decrypt(rawKey, await fetchEnc())); }
+  try { enter(await decrypt(rawKey, await fetchEnc())); }
   catch (e) {
     if (e && e.message === "network") return; // keep showing what we have
     sdel(PROFILE); rawKey = null; showLock("f-team", "The team password has changed. Please enter the new one.");
@@ -1683,9 +1743,7 @@ $("f-setup").addEventListener("submit", async ev => {
     rawKey = pendingKey; pendingKey = null;
     $("su-pw").value = $("su-pw2").value = "";
     const d = await decrypt(rawKey, await fetchEnc());
-    lastData = d;
-    if (!findMe(d) && (d.team || []).length) { showRolePick(d); return; }
-    showApp(d);
+    enter(d);
   } catch (e) { err.textContent = NET_ERR; } finally { busy(f, false); }
 });
 
@@ -1701,7 +1759,7 @@ $("f-login").addEventListener("submit", async ev => {
     $("li-pw").value = "";
     let enc;
     try { enc = await fetchEnc(); } catch (e) { err.textContent = NET_ERR; return; }
-    try { rawKey = raw; showApp(await decrypt(raw, enc)); }
+    try { rawKey = raw; enter(await decrypt(raw, enc)); }
     catch (e) { rawKey = null; sdel(PROFILE); showLock("f-team", "The team password has changed. Please enter the new one."); }
   } finally { busy(f, false); }
 });
@@ -1746,7 +1804,74 @@ $("role-yes").addEventListener("click", async () => {
   } catch (e) { err.textContent = e.message === "taken" ? "Someone already took that role." : e.message === "notoken" ? "Ask an admin to add you, then pick again from your Profile." : "Could not save. Try again."; }
   finally { b.disabled = false; }
 });
-$("role-skip").addEventListener("click", () => showApp(lastData));
+$("role-new").addEventListener("click", () => {
+  const p = profile() || {}; $("sg-name").value = p.name || ""; $("sg-role").value = ""; $("sg-email").value = "";
+  showLock("f-signup");
+});
+$("sg-back").addEventListener("click", () => showRolePick(lastData));
+$("f-signup").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const f = ev.currentTarget, err = f.querySelector(".err"); err.textContent = "";
+  const name = $("sg-name").value.trim(), role = $("sg-role").value.trim(), email = $("sg-email").value.trim();
+  if (!name || !role) { err.textContent = T("Fill in your name and position."); return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = T("Check your email address."); return; }
+  if ((lastData.team || []).some(m => (m.name || "").toLowerCase() === name.toLowerCase())) { err.textContent = T("That name is already on the team. Pick your role on the previous page instead."); return; }
+  busy(f, true, T("Sending…"));
+  const id = "j" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  try {
+    const d = await publish(x => {
+      x.joinRequests = (x.joinRequests || []).filter(r => r.status === "pending" || Date.now() - Date.parse(r.decidedAt || r.at) < 30 * 864e5);
+      x.joinRequests.push({id, name, role, email, at: new Date().toISOString(), status: "pending"});
+    }, "Sign-up request: " + name);
+    lastData = d;
+    const p = profile(); p.name = name; p.pending = id; delete p.member; sset(PROFILE, JSON.stringify(p));
+    showWait(d);
+  } catch (e) { err.textContent = e.message === "notoken" ? T("Sign-ups are closed right now. Ask the admin.") : T("Could not send. Check your connection and try again."); }
+  finally { busy(f, false); }
+});
+let waitTimer = null;
+function stopWaitPoll() { if (waitTimer) { clearInterval(waitTimer); waitTimer = null; } }
+function showWait(d) {
+  const p = profile(), r = (d.joinRequests || []).find(x => x.id === p.pending);
+  $("wt-info").innerHTML = r ? `<div class="row"><span class="k">${T("Name")}</span><span class="v">${esc(r.name)}</span></div>
+    <div class="row"><span class="k">${T("Position")}</span><span class="v">${esc(r.role)}</span></div>
+    <div class="row"><span class="k">${T("Email")}</span><span class="v" style="overflow-wrap:anywhere">${esc(r.email)}</span></div>` : "";
+  $("app").hidden = true; $("nav").hidden = true;
+  showLock("f-wait");
+  stopWaitPoll(); waitTimer = setInterval(() => checkWait(true), 20000);
+}
+async function checkWait(quiet) {
+  try { const d = await decrypt(rawKey, await fetchEnc()); enter(d, quiet); }
+  catch (e) { if (!quiet) $("f-wait").querySelector(".err").textContent = NET_ERR; }
+}
+$("f-wait").addEventListener("submit", async ev => {
+  ev.preventDefault(); const f = ev.currentTarget; busy(f, true); await checkWait(false); busy(f, false);
+});
+$("wt-cancel").addEventListener("click", async () => {
+  const p = profile(); const b = $("wt-cancel"); b.disabled = true;
+  try { await publish(x => { x.joinRequests = (x.joinRequests || []).filter(r => r.id !== p.pending); }, "Cancel sign-up request"); } catch (e) {}
+  delete p.pending; sset(PROFILE, JSON.stringify(p)); b.disabled = false; stopWaitPoll(); showRolePick(lastData);
+});
+// Decide what a freshly unlocked phone may see: the app, the waiting screen, or the role picker.
+function enter(d, quiet) {
+  lastData = d;
+  const p = profile() || {};
+  if (p.pending) {
+    const r = (d.joinRequests || []).find(x => x.id === p.pending);
+    if (r && r.status === "approved") {
+      delete p.pending; p.member = r.member || r.name; p.name = p.member; sset(PROFILE, JSON.stringify(p)); stopWaitPoll();
+      showApp(d); toast(T("You're approved. Welcome, {name}!", {name: p.member})); return;
+    }
+    if (!r || r.status === "rejected") {
+      delete p.pending; sset(PROFILE, JSON.stringify(p)); stopWaitPoll(); showRolePick(d);
+      $("f-role").querySelector(".err").textContent = T("Your sign-up wasn't approved. Talk to the admin, then try again."); return;
+    }
+    if (quiet && !$("f-wait").hidden) return;
+    showWait(d); return;
+  }
+  if (!findMe(d) && (d.team || []).length) { showRolePick(d); return; }
+  showApp(d);
+}
 $("li-reset").addEventListener("click", ev => { ev.preventDefault(); sdel(PROFILE); rawKey = null; showLock("f-team"); });
 
 for (const b of [$("langbtn"), $("langlock")]) b.addEventListener("click", () => setLang(LANG === "zh" ? "en" : "zh"));
@@ -1950,6 +2075,31 @@ $("main").addEventListener("click", async ev => {
       bzMark();
     }
     rerenderSchedule(); return;
+  }
+  if (b.dataset.jract) {
+    const card = b.closest("[data-jr]"), id = card.dataset.jr, ok = b.dataset.jract === "ok";
+    const name = card.querySelector(".jr-name").value.trim(), role = card.querySelector(".jr-role").value.trim(), email = card.querySelector(".jr-email").value.trim();
+    if (ok && (!name || !role)) { toast("Fill in the name and position."); return; }
+    if (ok && email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { toast("Check the email address."); return; }
+    if (!ok && !confirm(T("Reject {name}'s sign-up?", {name}))) return;
+    card.querySelectorAll("button").forEach(x => x.disabled = true);
+    const by = (findMe(lastData) || {}).name || "Admin";
+    try {
+      const d = await publish(x => {
+        const r = (x.joinRequests || []).find(y => y.id === id); if (!r || r.status !== "pending") throw new Error("gone");
+        if (ok) {
+          if ((x.team || []).some(m => (m.name || "").toLowerCase() === name.toLowerCase())) throw new Error("dup");
+          (x.team = x.team || []).push(email ? {name, role, email} : {name, role});
+          Object.assign(r, {status: "approved", member: name, name, role, email});
+        } else r.status = "rejected";
+        r.decidedAt = new Date().toISOString(); r.by = by;
+      }, (ok ? "Approve new member: " : "Reject sign-up: ") + name);
+      showApp(d); show("overview"); toast(ok ? T("{name} is on the team now.", {name}) : T("Sign-up rejected."));
+    } catch (e) {
+      toast(e.message === "dup" ? T("Someone on the team already has that name. Change it first.") : e.message === "gone" ? "Already handled." : "Could not save. Try again.");
+      card.querySelectorAll("button").forEach(x => x.disabled = false);
+    }
+    return;
   }
   if (b.dataset.shotdel || b.dataset.shotok) {
     const id = b.dataset.shotdel || b.dataset.shotok, sh = (lastData.busyShots || []).find(x => x.id === id); if (!sh) return; b.disabled = true;
@@ -2490,7 +2640,7 @@ $("li-bio").addEventListener("click", async () => {
   } catch (e) { err.textContent = "Could not unlock that way. Enter your personal password."; return; }
   let enc;
   try { enc = await fetchEnc(); } catch (e) { err.textContent = NET_ERR; return; }
-  try { rawKey = raw; showApp(await decrypt(raw, enc)); }
+  try { rawKey = raw; enter(await decrypt(raw, enc)); }
   catch (e) { rawKey = null; sdel(PROFILE); showLock("f-team", "The team password has changed. Please enter the new one."); }
 });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("app").hidden) load(); });
