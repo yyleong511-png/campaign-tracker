@@ -75,6 +75,20 @@ button:disabled{opacity:.6}
 .stat.hot{background:var(--accent);color:#fff}
 .stat.hot span{color:#fff}
 .stats.money .stat b{font-size:17px}
+.stats.money4{grid-template-columns:repeat(2,1fr)}
+.btchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.btchips button{flex:none;font-size:13px;padding:8px 12px;background:var(--bg);min-height:40px}
+.btchips button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.btlab{font-size:12px;font-weight:600;color:var(--mute);margin-top:14px}
+.ai h3{font-size:14px;margin:16px 0 4px}
+.ai h3:first-child{margin-top:0}
+.ai ul{margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.5}
+.ai li{margin:4px 0}
+.bar{display:grid;grid-template-columns:minmax(0,7.5em) 1fr auto;gap:8px;align-items:center;font-size:13px;margin:7px 0}
+.bar .bn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .tr{background:var(--bg);border-radius:6px;height:10px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--accent);border-radius:6px}
+.bar .bv{font-variant-numeric:tabular-nums;color:var(--mute)}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;
   padding:0 16px calc(14px + env(safe-area-inset-bottom))}
 nav .in{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;width:100%;max-width:688px;background:var(--panel);
@@ -662,7 +676,7 @@ const REC = {
     ["project", "Project", "text", 1], ["date", "Date", "date", 1], ["time", "Start time (no time: 9:00 am)", "time"], ["endTime", "End time (no time: 2 hours)", "time"],
     ["location", "Location", "text"], ["people", "Crew from the team", "people"], ["crew", "Other crew (not on the team)", "text"], ["notes", "Notes", "area"]]},
   budget: {title: "item", tab: "budget", label: "Entry", fields: [
-    ["item", "Item", "text", 1], ["type", "Type", ["Expense", "Income"]], ["amount", "Amount (RM)", "number", 1], ["date", "Date", "date"], ["by", "Handled by", "text"], ["notes", "Notes", "area"]]},
+    ["item", "Item", "text", 1], ["type", "Type", "btype"], ["amount", "Amount (RM)", "number", 1], ["date", "Date", "date"], ["by", "Handled by", "text"], ["notes", "Notes", "area"]]},
   meetings: {title: "title", tab: "tasks", label: "Meeting", fields: [
     ["title", "Meeting", "text", 1], ["date", "Date", "date", 1], ["time", "Start time", "time", 1], ["endTime", "End time (no time: 1 hour)", "time"],
     ["location", "Location", "text"], ["people", "Who's attending from the team", "people"], ["others", "Others attending (not on the team)", "text"], ["notes", "Notes", "area"]]},
@@ -677,6 +691,7 @@ function recEditorHtml() {
       ${c.fields.map(([k, lab, type, req]) => type === "people"
         ? `<div style="font-size:12px;font-weight:600;color:var(--mute);margin-top:14px">${lab}</div>` + (lastData.team || []).filter(m => m.name).map(m => `<label class="chk"><input type="checkbox" data-pk="${k}" value="${esc(m.name)}" ${(r[k] || []).includes(m.name) ? "checked" : ""}>
             <span>${esc(m.name)} <span class="mute small">· ${esc(m.role)}${m.email ? "" : " · no email"}</span></span></label>`).join("")
+        : type === "btype" ? btypeHtml(r)
         : Array.isArray(type)
         ? `<label>${lab}<select data-k="${k}">${type.map(o => `<option value="${o}" ${o === (r[k] || type[0]) ? "selected" : ""}>${o}</option>`).join("")}</select></label>`
         : type === "area" ? `<label>${lab}<textarea data-k="${k}" maxlength="600">${esc(r[k])}</textarea></label>`
@@ -686,7 +701,32 @@ function recEditorHtml() {
       ${recEdit.i >= 0 ? `<button class="rm" type="button" data-rec="delete">Delete</button>` : ""}
     </form>`;
 }
+// Budget type: Expense / Income / Investment, plus custom types (e.g. Model, Actor) that each count as income, expense or investment
+function btypeHtml(r) {
+  const cust = btCustom(lastData.budget || []), cur = (r.type || "Expense").trim();
+  const chips = [...BT_BASE.map(t => [t, "", T(t)]), ...[...cust].map(([t, f]) => [t, f, `<span class="u">${esc(t)}</span>`])];
+  return `<div class="btlab">${T("Type")}</div>
+    <div class="btchips" role="group" aria-label="${T("Type")}">${chips.map(([t, f, lab]) => `<button type="button" data-bt="${esc(t)}" data-bf="${f}" aria-pressed="${t === cur}">${lab}</button>`).join("")}<button type="button" data-bt="__new" aria-pressed="false">${T("+ Custom")}</button></div>
+    <div id="bt-new" hidden>
+      <label>${T("Custom type name")}<input id="bt-name" maxlength="30" placeholder="${T("e.g. Model, Actor")}"></label>
+      <div class="btlab">${T("Counts as")}</div>
+      <div class="btchips" role="group" aria-label="${T("Counts as")}">${["in", "out", "inv"].map(f => `<button type="button" data-btf="${f}" aria-pressed="${f === "in"}">${T(FLOW_LABEL[f])}</button>`).join("")}</div>
+    </div>
+    <input type="hidden" data-k="type" id="bt-type" value="${esc(cur)}"><input type="hidden" data-k="flow" id="bt-flowv" value="${BT_BASE.includes(cur) ? "" : btFlow(r)}">`;
+}
+function btSync() {
+  const on = document.querySelector('#re-form [data-bt][aria-pressed="true"]'); if (!on) return;
+  let t = on.dataset.bt, f = on.dataset.bf || "";
+  if (t === "__new") {
+    const n = $("bt-name").value.trim().replace(/\s+/g, " "), fb = document.querySelector('#re-form [data-btf][aria-pressed="true"]');
+    f = fb ? fb.dataset.btf : "in";
+    const base = BT_BASE.find(b => b.toLowerCase() === n.toLowerCase()), same = [...btCustom(lastData.budget || []).keys()].find(b => b.toLowerCase() === n.toLowerCase());
+    t = base || same || n || "__new"; if (base) f = "";
+  }
+  $("bt-type").value = t; $("bt-flowv").value = f;
+}
 function readRecForm() {
+  if ($("bt-type")) btSync();
   const r = {};
   document.querySelectorAll("#re-form [data-k]").forEach(el => { const v = el.value.trim(); if (v) r[el.dataset.k] = el.type === "number" ? Number(v) : v; });
   document.querySelectorAll("#re-form [data-pk]").forEach(el => { if (el.checked) (r[el.dataset.pk] = r[el.dataset.pk] || []).push(el.value); });
@@ -1292,6 +1332,55 @@ function rerenderTasks() { $("s-tasks").innerHTML = tasksHtml(lastData); }
 const money = n => { const v = Number(n || 0), a = Math.abs(v), dec = Number.isInteger(a) ? 0 : 2;
   return (v < 0 ? "−" : "") + "RM " + a.toLocaleString("en-MY", {minimumFractionDigits: dec, maximumFractionDigits: dec}); };
 
+// ---- Budget: types and income analysis ----
+const BT_BASE = ["Expense", "Income", "Investment"];
+const FLOW_LABEL = {in: "Income", out: "Expense", inv: "Investment"};
+const btFlow = x => ["in", "out", "inv"].includes(x.flow) ? x.flow : /income/i.test(x.type || "") ? "in" : /invest/i.test(x.type || "") ? "inv" : "out";
+const btName = x => (x.type || "").trim() || "Expense";
+function btCustom(budget) { const m = new Map(); for (const x of budget) { const t = btName(x); if (!BT_BASE.includes(t) && !m.has(t)) m.set(t, btFlow(x)); } return m; }
+const btLabel = t => BT_BASE.includes(t) ? T(t) : t;
+let budgetAI = null; // null = closed, else {cat}
+function budgetAnalysisHtml(budget) {
+  const E = budget.map(x => ({item: (x.item || "").trim(), amt: Number(x.amount || 0), f: btFlow(x), cat: btName(x), date: /^\d{4}-\d{2}/.test(x.date || "") ? x.date.slice(0, 7) : ""}));
+  const tot = a => a.reduce((s, x) => s + x.amt, 0), pc = (a, b) => b ? Math.round(a / b * 100) : 0;
+  const inc = E.filter(x => x.f === "in"), allInc = tot(inc), out = tot(E.filter(x => x.f === "out")), inv = tot(E.filter(x => x.f === "inv"));
+  const cats = [...new Set(inc.map(x => x.cat))];
+  if (budgetAI.cat !== "All" && !cats.includes(budgetAI.cat)) budgetAI.cat = "All";
+  const cat = budgetAI.cat, sel = cat === "All" ? inc : inc.filter(x => x.cat === cat), total = tot(sel);
+  const group = (a, key) => { const m = new Map(); for (const x of a) { const k = key(x), g = m.get(k.toLowerCase()) || {name: k, amt: 0, n: 0}; g.amt += x.amt; g.n++; m.set(k.toLowerCase(), g); } return [...m.values()].sort((p, q) => q.amt - p.amt); };
+  const bars = (rows, lab) => { const max = Math.max(...rows.map(r => r.amt), 1); return rows.map(r => `<div class="bar"><span class="bn u">${esc(lab ? lab(r.name) : r.name)}</span><span class="tr"><i style="width:${Math.max(2, r.amt / max * 100)}%"></i></span><span class="bv">${esc(money(r.amt))}</span></div>`).join(""); };
+  const ml = ym => new Date(ym + "-01T00:00:00").toLocaleDateString(LANG === "zh" ? "zh-CN" : "en-MY", {year: "numeric", month: "short"});
+  const chips = cats.length > 1 ? `<div class="fchips" role="group" aria-label="${T("Category")}">${["All", ...cats].map(c => `<button data-baicat="${esc(c)}" aria-pressed="${c === cat}">${c === "All" ? T("All") : `<span class="u">${esc(btLabel(c))}</span>`}</button>`).join("")}</div>` : "";
+  if (!inc.length) return `<div class="card ai">${T("No income recorded yet. Add an entry with type Income, or a custom type (e.g. Model) that counts as income.")}</div>`;
+  const catName = cat === "All" ? T("All income") : btLabel(cat);
+  const byCat = group(inc, x => x.cat), bySrc = group(sel, x => x.item || T("(no item name)")).slice(0, 5);
+  const months = group(sel.filter(x => x.date), x => x.date).sort((p, q) => p.name.localeCompare(q.name)).slice(-6);
+  const tips = [];
+  if (cat === "All") {
+    if (byCat.length > 1 && pc(byCat[0].amt, allInc) >= 60) tips.push(T("{pct}% of income comes from {cat}. Growing the other types would make a slow month hurt less.", {pct: pc(byCat[0].amt, allInc), cat: esc(btLabel(byCat[0].name))}));
+    if (out > allInc) tips.push(T("Expenses are {amt} more than income.", {amt: money(out - allInc)}));
+    else if (out) tips.push(T("Expenses use {pct}% of income.", {pct: pc(out, allInc)}));
+    if (inv) tips.push(T("{pct}% of income went into investment ({amt}).", {pct: pc(inv, allInc), amt: money(inv)}));
+    tips.push(T("Left after expenses and investment: {amt} ({pct}% of income).", {amt: money(allInc - out - inv), pct: pc(allInc - out - inv, allInc)}));
+  } else {
+    const avgAll = allInc / inc.length, avg = total / sel.length;
+    tips.push(T("{cat} brings in {pct}% of all income.", {cat: esc(catName), pct: pc(total, allInc)}));
+    if (inc.length > sel.length) tips.push(T("Average per {cat} entry: {avg}, {cmp} the overall average of {all}.", {cat: esc(catName), avg: money(avg), all: money(avgAll), cmp: T(avg > avgAll * 1.05 ? "above" : avg < avgAll * 0.95 ? "below" : "about the same as")}));
+  }
+  if (bySrc.length > 1 && pc(bySrc[0].amt, total) >= 50) tips.push(T("{item} alone is {pct}% of this income.", {item: esc(bySrc[0].name), pct: pc(bySrc[0].amt, total)}));
+  if (months.length >= 2) { const [p, c] = months.slice(-2), ch = pc(c.amt - p.amt, p.amt); tips.push(T(ch >= 0 ? "{m} was up {pct}% on {pm}." : "{m} was down {pct}% on {pm}.", {m: ml(c.name), pm: ml(p.name), pct: Math.abs(ch)})); }
+  const undated = sel.filter(x => !x.date).length;
+  if (undated) tips.push(T("{n} entries have no date and are left out of the monthly view.", {n: undated}));
+  return `${chips}<div class="card ai">
+    <h3>${esc(catName)}: ${esc(money(total))}</h3>
+    <div class="mute small">${T("{n} entries · average {avg}", {n: sel.length, avg: money(total / sel.length)})}</div>
+    ${cat === "All" && byCat.length > 1 ? `<h3>${T("By type")}</h3>${bars(byCat, btLabel)}` : ""}
+    <h3>${T("Top sources")}</h3>${bars(bySrc)}
+    ${months.length ? `<h3>${T("By month")}</h3>${bars(months, ml)}` : ""}
+    <h3>${T("What stands out")}</h3><ul>${tips.map(t => `<li>${t}</li>`).join("")}</ul>
+    <div class="mute small" style="margin-top:12px">${T("Worked out on this phone from the budget entries. Nothing is sent anywhere.")}</div></div>`;
+}
+
 function render(d) {
   $("title").textContent = d.title || "Campaign Tracker";
   $("updated").textContent = d.updated ? T("Updated {date}", {date: fmtShort(d.updated)}) : "";
@@ -1365,17 +1454,19 @@ function render(d) {
     <div class="card"><div class="kicker">${esc(fmtDate(x.date))}${x.time ? " · " + esc(fmtTime(x.time)) + (x.endTime ? " – " + esc(fmtTime(x.endTime)) : "") : ""}</div>
     <div class="ttl">${esc(x.project)}</div>${meta([["Location", x.location], ["Crew", [...(x.people || []), x.crew].filter(Boolean).join(", ")]])}${note(x.notes)}${editBtn("shoots", i, shootUrl(x, d))}</div>`).join("") : empty("No shoots scheduled yet."));
 
-  const inc = budget.filter(x => /income/i.test(x.type || "")).reduce((a, x) => a + Number(x.amount || 0), 0);
-  const exp = budget.filter(x => /expense/i.test(x.type || "")).reduce((a, x) => a + Number(x.amount || 0), 0);
+  const flowSum = f => budget.filter(x => btFlow(x) === f).reduce((a, x) => a + Number(x.amount || 0), 0);
+  const inc = flowSum("in"), exp = flowSum("out"), inv = flowSum("inv");
   s.budget = (recEdit && recEdit.col === "budget") ? recEditorHtml() : `<h2>Budget &amp; Cash Flow</h2>
-    <div class="stats money">
+    <div class="stats money money4">
       <div class="stat"><b>${money(inc)}</b><span>Income</span></div>
       <div class="stat"><b>${money(exp)}</b><span>Expense</span></div>
-      <div class="stat"><b>${money(inc - exp)}</b><span>Balance</span></div>
-    </div>${addBtn("budget")}` + (budget.length ? budget.map((x, i) => `
+      <div class="stat"><b>${money(inv)}</b><span>Investment</span></div>
+      <div class="stat"><b>${money(inc - exp - inv)}</b><span>Balance</span></div>
+    </div>${budget.length ? `<button class="wide" data-bai="toggle" style="margin-top:0;margin-bottom:10px;background:var(--tint);color:var(--tintink)">${T(budgetAI ? "Hide income analysis" : "✨ Analyse income")}</button>` : ""}
+    ${budgetAI && budget.length ? budgetAnalysisHtml(budget) : ""}${addBtn("budget")}` + (budget.length ? budget.map((x, i) => `
     <div class="card"><div class="head"><div class="ttl">${esc(x.item)}</div>
-    <span class="pill ${/income/i.test(x.type || "") ? "good" : "bad"}">${/income/i.test(x.type || "") ? "+" : "−"} ${esc(money(x.amount))}</span></div>
-    ${meta([["Date", fmtDate(x.date)], ["Handled by", x.by]])}${note(x.notes)}${editBtn("budget", i)}</div>`).join("") : empty("No income or expenses recorded yet."));
+    <span class="pill ${{in: "good", out: "bad", inv: "tint"}[btFlow(x)]}">${btFlow(x) === "in" ? "+" : "−"} ${esc(money(x.amount))}</span></div>
+    ${meta([["Type", btLabel(btName(x))], ["Date", fmtDate(x.date)], ["Handled by", x.by]])}${note(x.notes)}${editBtn("budget", i)}</div>`).join("") : empty("No income or expenses recorded yet."));
 
   s.files = filesHtml(d);
   s.schedule = scheduleHtml(d);
@@ -2110,11 +2201,21 @@ $("main").addEventListener("submit", async ev => {
   try { const d = await publish(x => { x.offer = o; }, "Edit what we provide"); offerEdit = null; showApp(d); show("overview"); toast("Saved."); }
   catch (e) { toast(e.message === "notoken" ? "Connect GitHub in Admin first." : "Could not save. Try again."); btn.disabled = false; btn.textContent = "Save"; }
 }, true);
+$("main").addEventListener("click", ev => {
+  const b = ev.target.closest("[data-bt],[data-btf],[data-bai],[data-baicat]"); if (!b) return;
+  if (b.dataset.bai) { budgetAI = budgetAI ? null : {cat: "All"}; render(lastData); show("budget"); return; }
+  if (b.dataset.baicat !== undefined) { budgetAI = {cat: b.dataset.baicat}; render(lastData); show("budget"); return; }
+  if (!b.closest("#re-form")) return;
+  const attr = b.dataset.bt !== undefined ? "bt" : "btf";
+  b.parentElement.querySelectorAll(`[data-${attr}]`).forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  if (attr === "bt") { $("bt-new").hidden = b.dataset.bt !== "__new"; if (b.dataset.bt === "__new") $("bt-name").focus(); }
+});
 $("main").addEventListener("submit", async ev => {
   if (ev.target.id !== "re-form") return;
   ev.preventDefault(); ev.stopImmediatePropagation();
   const {col, i, before} = recEdit, c = REC[col], r = readRecForm();
   for (const [k, lab, type, req] of c.fields) if (req && (r[k] === undefined || r[k] === "")) { toast(lab + " is needed."); return; }
+  if (col === "budget" && r.type === "__new") { toast("Enter a name for the custom type."); $("bt-name").focus(); return; }
   if ((col === "shoots" || col === "meetings") && r.endTime && r.endTime <= (r.time || "09:00")) { toast("End time is before the start time."); return; }
   const btn = ev.target.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Saving…";
   try {
